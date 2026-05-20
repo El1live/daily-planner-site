@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Planner App — Plan · Execute · Reflect</title>
+<meta name="description" content="A premium daily planner app with hourly scheduling, habit tracker, weekly overview and notes. Available on Google Play.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root { --black:#111; --white:#fff; --mid:#6B6B6B; --rule:#E5E5E5; --bg:#F8F8F8; }
+body { font-family:'Inter',sans-serif; background:var(--white); color:var(--black); }
+
+/* ── NAV ── */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(17,17,17,0.97); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:60px; }
+.nav-logo { font-family:'Playfair Display',serif; font-size:16pt; color:#fff; font-weight:400; }
+.nav-logo span { font-style:italic; opacity:0.6; }
+.nav-cta { background:#fff; color:var(--black); font-size:7.5pt; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:9px 20px; text-decoration:none; border-radius:2px; transition:opacity 0.2s; }
+.nav-cta:hover { opacity:0.85; }
+
+/* ── HERO ── */
+.hero { min-height:100vh; background:var(--black); display:flex; align-items:center; justify-content:center; text-align:center; padding:80px 5% 60px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.04) 0%, transparent 70%); pointer-events:none; }
+.hero-tag { font-size:6.5pt; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:28px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:clamp(36pt,7vw,72pt); font-weight:400; color:#fff; line-height:1.05; margin-bottom:20px; }
+.hero h1 span { font-style:italic; opacity:0.6; }
+.hero-sub { font-size:11pt; font-weight:300; color:rgba(255,255,255,0.5); letter-spacing:3px; text-transform:uppercase; margin-bottom:50px; }
+.hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:70px; }
+.btn-primary { background:#fff; color:var(--black); font-size:8pt; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:14px 32px; text-decoration:none; border-radius:2px; display:flex; align-items:center; gap:10px; transition:opacity 0.2s; }
+.btn-primary:hover { opacity:0.9; }
+.btn-secondary { border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.6); font-size:8pt; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:14px 32px; text-decoration:none; border-radius:2px; transition:all 0.2s; }
+.btn-secondary:hover { border-color:#fff; color:#fff; }
+.hero-price { font-size:7pt; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.25); }
+
+/* ── PHONE MOCKUP ── */
+.mockup-wrap { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:10px; }
+.phone { width:160px; background:#1a1a1a; border-radius:28px; border:1.5px solid rgba(255,255,255,0.1); padding:10px; box-shadow:0 40px 80px rgba(0,0,0,0.6); }
+.phone-screen { background:#fff; border-radius:20px; overflow:hidden; height:290px; }
+.phone-screen-inner { transform:scale(0.37); transform-origin:top left; width:270%; }
+
+/* ── FEATURES ── */
+.features { padding:100px 5%; background:var(--white); }
+.section-tag { font-size:6.5pt; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:var(--mid); text-align:center; margin-bottom:16px; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(22pt,4vw,36pt); font-weight:400; text-align:center; margin-bottom:70px; line-height:1.2; }
+.section-title span { font-style:italic; color:var(--mid); }
+.feat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:2px; max-width:1000px; margin:0 auto; border:0.5px solid var(--rule); }
+.feat { padding:36px 30px; border:0.5px solid var(--rule); margin:-0.5px; }
+.feat-num { font-family:'Playfair Display',serif; font-size:28pt; color:var(--rule); font-style:italic; line-height:1; margin-bottom:16px; }
+.feat h3 { font-size:9pt; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+.feat p { font-size:9pt; font-weight:300; color:var(--mid); line-height:1.7; }
+
+/* ── SECTIONS SHOWCASE ── */
+.showcase { padding:100px 5%; background:var(--bg); }
+.showcase-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; max-width:900px; margin:0 auto; }
+.sc-item { background:#fff; border:0.5px solid var(--rule); padding:40px 36px; }
+.sc-item-num { font-family:'Playfair Display',serif; font-size:36pt; color:var(--rule); font-style:italic; line-height:1; float:right; }
+.sc-item h3 { font-size:8pt; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.sc-item p { font-size:9pt; color:var(--mid); line-height:1.7; font-weight:300; }
+.sc-list { list-style:none; margin-top:14px; }
+.sc-list li { font-size:8pt; color:var(--mid); padding:4px 0; border-bottom:0.5px solid var(--rule); display:flex; align-items:center; gap:8px; }
+.sc-list li::before { content:''; width:4px; height:4px; background:var(--black); border-radius:50%; flex-shrink:0; }
+
+/* ── PRICING ── */
+.pricing { padding:100px 5%; background:var(--black); text-align:center; }
+.pricing .section-tag { color:rgba(255,255,255,0.3); }
+.pricing .section-title { color:#fff; }
+.price-box { display:inline-block; border:0.5px solid rgba(255,255,255,0.15); padding:50px 60px; max-width:400px; width:100%; }
+.price-amount { font-family:'Playfair Display',serif; font-size:60pt; color:#fff; font-weight:400; line-height:1; margin-bottom:6px; }
+.price-sub { font-size:6.5pt; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:30px; }
+.price-features { list-style:none; margin-bottom:36px; }
+.price-features li { font-size:8.5pt; color:rgba(255,255,255,0.5); padding:8px 0; border-bottom:0.5px solid rgba(255,255,255,0.08); }
+.price-features li:last-child { border-bottom:none; }
+.btn-price { display:block; background:#fff; color:var(--black); font-size:8pt; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:16px 32px; text-decoration:none; border-radius:2px; transition:opacity 0.2s; }
+.btn-price:hover { opacity:0.9; }
+
+/* ── FOOTER ── */
+footer { background:var(--black); border-top:0.5px solid rgba(255,255,255,0.08); padding:40px 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.footer-logo { font-family:'Playfair Display',serif; font-size:13pt; color:#fff; font-weight:400; }
+.footer-logo span { font-style:italic; opacity:0.4; }
+.footer-copy { font-size:7pt; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.25); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px) {
+  .showcase-grid { grid-template-columns:1fr; }
+  .hero h1 { font-size:28pt; }
+  .price-box { padding:36px 28px; }
+  .price-amount { font-size:44pt; }
+  footer { flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Daily <span>Planner</span></div>
+  <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.dailyplanner.app" target="_blank">Get on Google Play</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">Productivity · Habits · Focus</div>
+    <h1>Daily <span>Planner</span></h1>
+    <div class="hero-sub">Plan · Execute · Reflect</div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.dailyplanner.app" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.77c.37.21.8.22 1.18.04l13.03-7.52L14 12.8l-10.82 10.97zm16.57-9.56l-2.8-1.62-3.35 3.34 3.35 3.34 2.82-1.63a1.83 1.83 0 000-3.43zM2.01 1.23C1.7 1.57 1.5 2.07 1.5 2.72v18.56c0 .65.2 1.15.52 1.49L2.14 23l10.41-10.41v-.25L2.14 2l-.13.23zm9.5 9.52L4.36 3.6l-.97-.56c-.37-.22-.8-.21-1.18.03l-.13.13 10.41 10.42 3.35-3.34-3.33-3.34-1.1 3.81z"/></svg>
+        Google Play
+      </a>
+      <a class="btn-secondary" href="#features">Learn More</a>
+    </div>
+    <div class="hero-price">One-time purchase · $2.99 · No subscription</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-tag">Why Daily Planner</div>
+  <h2 class="section-title">Everything you need to <span>own your day</span></h2>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="feat-num">01</div>
+      <h3>Hourly Schedule</h3>
+      <p>Time-blocked planning from 5 AM to 9 PM. Every hour accounted for, every minute intentional.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">02</div>
+      <h3>Habit Tracker</h3>
+      <p>Track up to 15 habits across all 31 days with a beautiful monthly grid. Build streaks, break patterns.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">03</div>
+      <h3>Works Offline</h3>
+      <p>No internet required. Your data lives on your device, auto-saved as you type. Private by design.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">04</div>
+      <h3>Weekly Overview</h3>
+      <p>Seven day cards with priorities and notes. See your whole week at a glance and plan ahead.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">05</div>
+      <h3>Morning Intentions</h3>
+      <p>Start each day with purpose. Set intentions, practice gratitude, and define your focus word.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-num">06</div>
+      <h3>No Subscription</h3>
+      <p>Pay once, use forever. $2.99 one-time. No monthly fees, no upsells, no nonsense.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="sections">
+  <div class="section-tag">4 Powerful Sections</div>
+  <h2 class="section-title">Built for real <span>productivity</span></h2>
+  <div class="showcase-grid">
+    <div class="sc-item">
+      <div class="sc-item-num">01</div>
+      <h3>Daily Planner</h3>
+      <p>Your command center for the day.</p>
+      <ul class="sc-list">
+        <li>Hourly schedule 5 AM – 9 PM</li>
+        <li>Top 3 priorities</li>
+        <li>Task list with checkboxes</li>
+        <li>Water & mood tracker</li>
+        <li>End-of-day reflection</li>
+      </ul>
+    </div>
+    <div class="sc-item">
+      <div class="sc-item-num">02</div>
+      <h3>Habit Tracker</h3>
+      <p>Build the life you want, one habit at a time.</p>
+      <ul class="sc-list">
+        <li>15 custom habits</li>
+        <li>31-day monthly grid</li>
+        <li>Monthly goals & wins</li>
+        <li>Streak visualization</li>
+        <li>Monthly reflection</li>
+      </ul>
+    </div>
+    <div class="sc-item">
+      <div class="sc-item-num">03</div>
+      <h3>Weekly Overview</h3>
+      <p>See the big picture, stay on track.</p>
+      <ul class="sc-list">
+        <li>7-day planning cards</li>
+        <li>Weekly priorities</li>
+        <li>Focus theme for the week</li>
+        <li>Notes & overflow tasks</li>
+      </ul>
+    </div>
+    <div class="sc-item">
+      <div class="sc-item-num">04</div>
+      <h3>Notes & Ideas</h3>
+      <p>Capture every thought, clarify every idea.</p>
+      <ul class="sc-list">
+        <li>Free-form lined notes</li>
+        <li>Action items checklist</li>
+        <li>Key insights section</li>
+        <li>Topic & date labeling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-tag">Simple Pricing</div>
+  <h2 class="section-title" style="color:#fff">One price. <span style="color:rgba(255,255,255,0.4)">Forever.</span></h2>
+  <div class="price-box">
+    <div class="price-amount">$2.99</div>
+    <div class="price-sub">One-time · No subscription</div>
+    <ul class="price-features">
+      <li>All 4 sections unlocked</li>
+      <li>Works offline, always</li>
+      <li>Auto-saves everything</li>
+      <li>Future updates included</li>
+      <li>No ads, ever</li>
+    </ul>
+    <a class="btn-price" href="https://play.google.com/store/apps/details?id=com.dailyplanner.app" target="_blank">Download on Google Play</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Daily <span>Planner</span></div>
+  <div class="footer-copy">&copy; 2026 Daily Planner Studio &middot; All rights reserved</div>
+</footer>
+
+</body>
+</html>
